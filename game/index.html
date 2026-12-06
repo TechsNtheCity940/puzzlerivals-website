@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="puzzle-rivals-build" content="webgl-2026-12-06-6bf5ded9e922">
     <title>Unity Web Player | PuzzleRivals</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
@@ -55,6 +56,7 @@
       // Decode data and WASM streams in-browser and provide Unity the expected MIME types.
       (function () {
         const nativeFetch = window.fetch.bind(window);
+        const dataParts = ["PuzzleRivals-WebGL.data.part2.gz", "PuzzleRivals-WebGL.data.part3.gz"];
         window.fetch = async function (input, init) {
           const url = typeof input === 'string' ? input : input.url;
           const response = await nativeFetch(input, init);
@@ -67,19 +69,42 @@
           headers.delete('content-length');
           headers.set('Content-Type', /\.wasm\.gz(?:[?#]|$)/i.test(url)
             ? 'application/wasm' : 'application/octet-stream');
-          const body = response.body
-            ? response.body.pipeThrough(new DecompressionStream('gzip'))
-            : new Blob([await response.arrayBuffer()]).stream().pipeThrough(new DecompressionStream('gzip'));
+          const decode = async (res) => (res.body || new Blob([await res.arrayBuffer()]).stream())
+            .pipeThrough(new DecompressionStream('gzip'));
+          let body;
+          if (/\.data\.gz(?:[?#]|$)/i.test(url)) {
+            const base = new URL(url, location.href);
+            let part = 0;
+            let reader = (await decode(response)).getReader();
+            body = new ReadableStream({
+              async pull(controller) {
+                for (;;) {
+                  const { value, done } = await reader.read();
+                  if (!done) { controller.enqueue(value); return; }
+                  reader.releaseLock();
+                  if (part === dataParts.length) { controller.close(); return; }
+                  const next = new URL(dataParts[part++], base);
+                  next.search = base.search;
+                  const res = await nativeFetch(next.href);
+                  if (!res.ok) throw new Error('Unity data part failed: ' + res.status);
+                  reader = (await decode(res)).getReader();
+                }
+              },
+              cancel(reason) { return reader.cancel(reason); }
+            });
+          } else {
+            body = await decode(response);
+          }
           return new Response(body, { status: response.status, statusText: response.statusText, headers });
         };
       })();
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/PuzzleRivals-WebGL.loader.js";
+      var loaderUrl = buildUrl + "/PuzzleRivals-WebGL.loader.js?v=webgl-2026-12-06-6bf5ded9e922";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/PuzzleRivals-WebGL.data.gz",
-        frameworkUrl: buildUrl + "/PuzzleRivals-WebGL.framework.js",
-        codeUrl: buildUrl + "/PuzzleRivals-WebGL.wasm.gz",
+        dataUrl: buildUrl + "/PuzzleRivals-WebGL.data.gz?v=webgl-2026-12-06-6bf5ded9e922",
+        frameworkUrl: buildUrl + "/PuzzleRivals-WebGL.framework.js?v=webgl-2026-12-06-6bf5ded9e922",
+        codeUrl: buildUrl + "/PuzzleRivals-WebGL.wasm.gz?v=webgl-2026-12-06-6bf5ded9e922",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "PuzzleRivals",
