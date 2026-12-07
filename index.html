@@ -3,42 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090d18">
-  <meta name="description" content="Puzzle Rivals: outthink, outplay, and challenge your rivals.">
-  <title>Puzzle Rivals | Think Fast. Play Smart.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
+  <meta name="theme-color" content="#090815">
+  <meta name="description" content="Puzzle Rivals is a neon arcade puzzle battler. Enter the four-player arena, duel in Brain vs. Brain, or practice against bots.">
+  <meta property="og:title" content="Puzzle Rivals | Enter the arena">
+  <meta property="og:description" content="Solve under pressure in a neon arcade puzzle battler.">
+  <meta property="og:image" content="https://puzzlerivals.com/neon-assets/arena-hero.webp">
+  <title>Puzzle Rivals | Enter the arena</title>
+  <link rel="icon" href="/neon-assets/icon.webp" type="image/webp">
+  <link rel="preload" as="image" href="/neon-assets/arena-hero.webp">
+  <link rel="stylesheet" href="/style.css?v=neon-1">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Puzzle Rivals home"><span class="brand-mark">PR</span><span>PUZZLE<span class="accent">RIVALS</span></span></a>
-    <a class="nav-link" href="#about">THE GAME</a>
+    <div class="shell head-inner">
+      <a class="brand" href="/" aria-label="Puzzle Rivals home"><img src="/neon-assets/wordmark.webp" alt="" width="800" height="267"></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-modes" href="#modes">Game modes</a>
+        <a class="neon small" href="/game/">Play now <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
   </header>
-  <main>
-    <section class="hero">
-      <div class="eyebrow"><span class="pulse"></span> THE BATTLE OF BRAINS STARTS HERE</div>
-      <h1>THINK FAST.<br><span class="gradient">PLAY SMART.</span></h1>
-      <p class="intro">Every move matters. Every puzzle is a new challenge. Do you have what it takes to outthink your rivals?</p>
-      <a class="play-button" href="/game/?v=webgl-fix-2"><span class="play-icon">▶</span> PLAY PUZZLE RIVALS <span class="button-arrow">↗</span></a>
-      <div class="microcopy">BROWSER GAME · NO DOWNLOAD REQUIRED</div>
-      <div class="orb orb-a"></div><div class="orb orb-b"></div>
-      <div class="crosshair crosshair-a">✳</div><div class="crosshair crosshair-b">✳</div>
-    </section>
-    <section class="modes" id="about">
-      <div class="section-kicker">ONE RIVAL. MANY WAYS TO WIN.</div>
-      <h2>YOUR NEXT <span class="accent">CHALLENGE</span></h2>
-      <div class="mode-grid">
-        <article class="mode-card"><div class="mode-icon">⌁</div><h3> CIRCUIT SCRAMBLE</h3><p>Connect the pieces. Complete the circuit. Beat the clock.</p></article>
-        <article class="mode-card"><div class="mode-icon">▦</div><h3>MAZE RUSH</h3><p>Find the route, plan your moves, and stay one step ahead.</p></article>
-        <article class="mode-card"><div class="mode-icon">◇</div><h3>LINK LOCK</h3><p>Spot the pattern and make every connection count.</p></article>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-hud shell" aria-hidden="true"><span>PR / ARENA FEED</span><span><i></i> SYSTEM ONLINE</span></div>
+      <div class="hero-content shell">
+        <h1 id="hero-title"><img src="/neon-assets/wordmark.webp" alt="Puzzle Rivals" width="800" height="267"></h1>
+        <p class="tagline">Think fast. <strong>Outplay your rivals.</strong></p>
+        <p class="hero-copy">Race the clock, survive the arena, or go head-to-head in a puzzle duel.</p>
+        <a class="play-art" href="/game/" aria-label="Play Puzzle Rivals"><img src="/neon-assets/play.webp" alt="" width="480" height="160"></a>
+        <p class="under-cta"><span></span> Play in your browser <span></span></p>
       </div>
-      <a class="text-play" href="/game/?v=webgl-fix-2">READY TO PLAY? <span>LAUNCH THE GAME ↗</span></a>
+      <div class="arena-rule" aria-hidden="true"></div>
+    </section>
+    <section class="modes shell" id="modes" aria-labelledby="modes-title">
+      <div class="section-head"><p class="kicker"><span>01</span> / GAME MODES</p><h2 id="modes-title">Choose your <em>arena.</em></h2></div>
+      <div class="mode-grid">
+        <article class="mode ffa">
+          <img src="/neon-assets/arena-ffa.webp" width="960" height="540" alt="" loading="lazy">
+          <div class="mode-body"><p class="kicker">01 / LAST RIVAL STANDING</p><h3>Bomb Free-for-All</h3><p>Four rivals. One live bomb. Solve the puzzle before time runs out and fight to be the last player standing.</p></div>
+        </article>
+        <article class="mode duel">
+          <img src="/neon-assets/arena-duel.webp" width="960" height="540" alt="" loading="lazy">
+          <div class="mode-body"><p class="kicker">02 / HEAD TO HEAD</p><h3>Brain vs. Brain</h3><p>Two boards, one duel. Solve to score, charge attacks, and use stored defenses to turn the match around.</p></div>
+        </article>
+        <article class="mode practice">
+          <img src="/neon-assets/practice.webp" width="960" height="540" alt="" loading="lazy">
+          <div class="mode-body"><p class="kicker">03 / BOT MATCHES</p><h3>Practice</h3><p>Learn the puzzles against bots in either arena. Open the game and choose Practice from the main menu.</p></div>
+        </article>
+      </div>
+      <div class="final-cta"><div><p class="kicker">PUZZLE RIVALS / ARCADE</p><h2>Ready to play?</h2></div><a class="neon" href="/game/">Enter the arena <span aria-hidden="true">↗</span></a></div>
     </section>
   </main>
-  <footer><span>© <span id="year"></span> PUZZLE RIVALS</span><span>BUILT FOR THE COMPETITIVE MIND.</span></footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <footer><div class="shell foot-inner"><img src="/neon-assets/wordmark.webp" alt="Puzzle Rivals" width="800" height="267"><p>Competitive puzzle arcade</p><a href="#main">Back to top ↑</a></div></footer>
 </body>
 </html>
